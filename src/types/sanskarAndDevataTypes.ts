@@ -11,7 +11,29 @@ export interface SanskarMantra {
   sanskrit: string;
   transliteration: string;
   meaning: string;
+  hindiMeaning?: string;
+  viniyoga?: string;
   sourceText: string;
+}
+
+export interface SanskarMuhurtaSpec {
+  nakshatras: string;
+  tithis: string;
+  varas: string;
+  lagnaNotes: string;
+  prohibited: string;
+}
+
+export interface SanskarSutraVariant {
+  tradition: string;
+  reference: string;
+  distinguishingPractice: string;
+}
+
+export interface SanskarSamagriItem {
+  item: string;
+  quantity: string;
+  symbolism: string;
 }
 
 export interface SanskarItem {
@@ -19,16 +41,62 @@ export interface SanskarItem {
   canonicalNumber: number; // 1 to 16
   name: string;
   sanskritName: string;
+  hindiTitle?: string;
   stage: SanskarStage;
   stageLabel: string;
   idealTime: string;
   scripturalAuthority: string; // e.g. "Paraskara Grihyasutra 1.11, Manu Smriti 2.26"
+  etymology?: string;
+  presidingDevatas?: string[];
+  ashramaAndPurushartha?: string;
+  koshaTarget?: string;
   overview: string;
   ritualProcedure: string[];
   mantras: SanskarMantra[];
   essentialSamagri: string[];
+  samagriDetailed?: SanskarSamagriItem[];
+  muhurtaSpec?: SanskarMuhurtaSpec;
+  grihyaSutraVariants?: SanskarSutraVariant[];
+  vidhiNishedha?: {
+    dos: string[];
+    donts: string[];
+  };
   bioSpiritualSignificance: string;
   ayurvedicOrScientificInsight: string;
+}
+
+export interface SanskarPhilosophyPillar {
+  id: string;
+  sanskritTerm: string;
+  title: string;
+  shloka: string;
+  transliteration: string;
+  source: string;
+  explanation: string;
+  hindiSummary: string;
+}
+
+export interface SamanyaPrakaranaStep {
+  stepNumber: number;
+  phase: "purvanga" | "pradhana_agni" | "uttaranga";
+  sanskritName: string;
+  englishName: string;
+  mantraSanskrit: string;
+  transliteration: string;
+  meaning: string;
+  instructions: string;
+}
+
+export interface GrihyaSutraConcordanceRow {
+  sanskarNumber: number;
+  name: string;
+  sanskrit: string;
+  vyasaSmriti: string;
+  paraskaraShuklaYajur: string;
+  ashvalayanaRig: string;
+  apastambaKrishnaYajur: string;
+  gobhilaSama: string;
+  gautamaDharmaSutra: string;
 }
 
 export type DevataGroup = "vasu" | "rudra" | "aditya" | "indra_prajapati";

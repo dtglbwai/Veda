@@ -79,7 +79,9 @@ export type NavTab =
   | "sacred_temple_energy"
   | "gosval_ayurveda_lab"
   | "sanskrit_llm_studio"
-  | "kundalini_yoga";
+  | "kundalini_yoga"
+  | "manka_daily"
+  | "shodasha_sanskars";
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -130,9 +132,11 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
         { id: "scriptures", label: t("nav.scriptures", "Scriptures & Pothis"), desc: "Tala Palm-Leaf scrolls, Birch-Bark Pothis & Interlinear Sanskrit", icon: Scroll, badge: "SANCTUARY" },
         { id: "pooja_vidhi", label: t("nav.pooja_vidhi", "Pooja Vidhi & Mantras"), desc: "16-Step Shodashopachara, 10 Deity Liturgies, Samagri & Sankalpa", icon: Flame, badge: "ALL VIDHI" },
         { id: "sanskar_and_devatas", label: t("nav.sanskar_and_devatas", "16 Sanskars & 33 Devatas"), desc: "16 Shodasha Samskaras, 8 Vasus, 11 Rudras, 12 Adityas & Cosmic Pantheon", icon: Sparkles, badge: "SACRAMENTS" },
+        { id: "shodasha_sanskars", label: "16 Vedic Sanskars (षोडश संस्काराः)", desc: "All 16 Rites (Garbhadhana to Antyeshti), Mimamsa, Muhurta, Samanya Paddhati & Sankalpa Builder", icon: Flame, badge: "16 SANSKARS" },
         { id: "traditions", label: t("nav.traditions", "Sacred Physics & Traditions"), desc: "Yajna Agni, Vedic Acoustics, Sacred Geometry & Living Shastras", icon: Flame, badge: "PHYSICS" },
         { id: "veda_pathana", label: "Veda Pathana Studio (11 Recitation Methods)", desc: "Samhita, Pada, Krama, Jata, Ghana & Ashta Vikritis • Pandit Dixit Ji Milestone", icon: Volume2, badge: "VEDA PATHANA" },
         { id: "kundalini_yoga", label: "Kundalini Yoga & Subtle Anatomy", desc: "Chakras, Nadis, Toroidal Field, Asanas, Pranayama, Mudras & Awakening Integration", icon: Sparkles, badge: "KUNDALINI" },
+        { id: "manka_daily", label: "Manka Daily (एक दिन, एक मनका)", desc: "108-Bead Japamala, Mool Gita & Upanishads, Ramayan Manka 108 & Parv/Ekadashi Niyam", icon: Sparkles, badge: "MANKA DAILY" },
       ]
     },
     {
@@ -174,7 +178,8 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
         { id: "nityananda_misra_lab", label: "Nityananda Misra Research Lab", desc: "Authentic Sanskrit Names (Sunāma), Sanskrit Misconception Buster & Stotra Critical Audit", icon: BookOpen, badge: "VIDWAT LAB" },
         { id: "kaushalendra_krishna_lab", label: "Kaushalendra Krishna Lab", desc: "Jagadguru Kaushalendra Prapannacharyaji: Shri Sampradaya, Vishishtadvaita & Shastric Vimarsha", icon: Flame, badge: "SHRI LAB" },
         { id: "mahavidya_rahasya", label: "10 Mahavidya Rahasya (Deepak Verma)", desc: "Deepak Verma: 10 Dasa Mahavidya Tantra Rahasya, Sattvic Upayas, Planetary Rulers & Sound Lab", icon: Flame, badge: "10 MAHAVIDYAS" },
-        { id: "hyperquest_studio", label: "Hyper Quest (Ancient Tech & Lathe Lab)", desc: "Hyper Quest: Stone Lathe Machining, Ellora Top-Down Basalt, Floating Bricks & Hampi Acoustics", icon: Compass, badge: "HYPER QUEST" }
+        { id: "hyperquest_studio", label: "Hyper Quest (Ancient Tech & Lathe Lab)", desc: "Hyper Quest: Stone Lathe Machining, Ellora Top-Down Basalt, Floating Bricks & Hampi Acoustics", icon: Compass, badge: "HYPER QUEST" },
+        { id: "manka_daily", label: "Manka Daily (@manka_daily · एक दिन, एक मनका)", desc: "Daily 108-Bead Manka Japa, Mool Bhagavad Gita & Mandukya Upanishad, Dev Uthani Ekadashi & Tulsi Vivah", icon: Video, badge: "MANKA DAILY" }
       ]
     }
   ];
@@ -195,6 +200,8 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
   })).filter(group => group.items.length > 0);
 
   const researchTabs: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }>; desc: string; badge?: string }[] = [
+    { id: "shodasha_sanskars", label: "16 Vedic Sanskars of Sanatan Dharma (षोडश संस्काराः)", icon: Flame, desc: "All 16 Sanskars, Original Mantras, Hindi/English Bhavartha, Muhurta Rules, Grihya Concordance & Ledger", badge: "16 SANSKARS" },
+    { id: "manka_daily", label: "Manka Daily (एक दिन, एक मनका · @manka_daily)", icon: Video, desc: "108-Bead Digital Japamala, Mool Upanishad & Gita Shlokas, Dev Uthani Ekadashi & Tulsi Vivah Niyam", badge: "MANKA DAILY" },
     { id: "kundalini_yoga", label: "Kundalini Yoga & Subtle Anatomy Compendium", icon: Sparkles, desc: "Shat-Chakra Mechanics, Ida-Pingala-Sushumna Nadis, Esoteric Correspondences, Kriyas & Integration", badge: "KUNDALINI YOGA" },
     { id: "sanskrit_llm_studio", label: "Paninian Sanskrit LLM & Neural Studio", icon: Brain, desc: "Maheswara Tokenizers, 4,000 Ashtadhyayi Rule Engines, Dhatupatha & Karaka Semantic Graph Parsers", badge: "SANSKRIT LLM" },
     { id: "gosval_ayurveda_lab", label: "Shuddha Ayurveda & Dravyaguna Clinical Lab", icon: Leaf, desc: "5-Tool Nadi & Graha Assessment, Panchakarma Detoxification, Chronic Disease Reversal Protocols", badge: "VEDIC HEALING" },

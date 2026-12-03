@@ -52,6 +52,8 @@ import SacredTempleEnergyStudio from "./components/SacredTempleEnergyStudio";
 import GosvalAyurvedaStudio from "./components/GosvalAyurvedaStudio";
 import SanskritLLMStudio from "./components/SanskritLLMStudio";
 import KundaliniYogaStudio from "./components/KundaliniYogaStudio";
+import MankaDailyStudio from "./components/MankaDailyStudio";
+import ShodashaSanskarStudio from "./components/ShodashaSanskarStudio";
 import LanguageSelectorModal from "./components/LanguageSelectorModal";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { FirebaseProvider } from "./context/FirebaseContext";
@@ -175,6 +177,19 @@ function MainAppContent() {
               transition={{ duration: 0.2 }}
             >
               <SanskarAndDevatasStudio />
+            </motion.div>
+          )}
+
+          {/* 1A-2.1. DEDICATED 16 VEDIC SANSKARS COMPENDIUM */}
+          {activeTab === "shodasha_sanskars" && (
+            <motion.div
+              key="shodasha_sanskars"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ShodashaSanskarStudio />
             </motion.div>
           )}
 
@@ -370,6 +385,19 @@ function MainAppContent() {
               transition={{ duration: 0.2 }}
             >
               <KundaliniYogaStudio />
+            </motion.div>
+          )}
+
+          {/* 1A-2.9995. MANKA DAILY (EK DIN, EK MANKA) STUDIO */}
+          {activeTab === "manka_daily" && (
+            <motion.div
+              key="manka_daily"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <MankaDailyStudio />
             </motion.div>
           )}
 
