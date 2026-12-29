@@ -1968,6 +1968,165 @@ Provide a crystal-clear, structured response:
   }
 });
 
+// F. Live Top News on Scriptures of Sanatan Dharma (Google Search Grounded)
+app.get("/api/scripture-news", async (_req, res) => {
+  try {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(503).json({
+        error: "Live web news refresh requires a configured Gemini API key on the server."
+      });
+    }
+
+    const prompt = `Search for the latest real news and scholarly announcements (from 2025 to December 2026) specifically concerning Scriptures of Sanatan Dharma:
+- Bhagavad Gita, Rigveda, Yajurveda, Samaveda, Atharvaveda, Upanishads, Ramayana, Mahabharata, Puranas, Arthashastra, Natyashastra, Agamas
+- UNESCO Memory of the World registrations (Gita, Natyashastra, Mahabharata at BORI, Kautilya Arthashastra at ORI Mysuru, Kalhana Rajatarangini)
+- Gyan Bharatam Mission manuscript digitization, AI OCR / Pandulipi Darpan, National Mission for Manuscripts
+- Archaeological Survey of India (ASI) BharatSHRI Sanskrit/Prakrit epigraphic discoveries
+- Central Sanskrit University (CSU) & academic Sanskrit / Vedic research releases
+
+Return ONLY a valid JSON array of 6 concise, accurate news objects with these exact keys:
+[
+  {
+    "id": "unique-slug",
+    "category": "UNESCO Register" | "Digitization & AI" | "Epigraphy & ASI" | "Vedic Research" | "Sanskrit Institutions",
+    "dateLabel": "Month Year or YYYY",
+    "headline": "Concise 1-sentence news headline (max 140 chars)",
+    "summary": "2-3 sentence factual news summary",
+    "scripturalSignificance": "1 sentence explaining significance for Sanatan Dharma scriptures",
+    "sourceName": "Institution or publisher name",
+    "relatedTab": "scriptures" | "manka_daily" | "vedic_ebooks" | "calligraphy" | "csu_sanskrit_nic" | "veda_pathana" | "shodasha_sanskars",
+    "relatedTabLabel": "Short action label for opening related section"
+  }
+]
+Do not include markdown code fences or commentary outside the JSON array.`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-4-hydrogen",
+      contents: prompt,
+      config: {
+        tools: [{ googleSearch: {} }]
+      }
+    });
+
+    const parsed = cleanAndParseJSON(response.text || "[]");
+    const groundingChunks =
+      response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const groundingSources = groundingChunks
+      .filter((c: any) => c?.web?.uri)
+      .map((c: any) => ({
+        title: c.web.title || c.web.uri,
+        uri: c.web.uri
+      }));
+
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return res.status(502).json({
+        error: "Live scripture news query returned an unexpected format."
+      });
+    }
+
+    return res.json({
+      items: parsed,
+      groundingSources,
+      fetchedAt: new Date().toISOString()
+    });
+  } catch (error: any) {
+    console.error("Scripture news error:", error);
+    return res.status(500).json({
+      error: error?.message || "Failed to fetch live scripture news."
+    });
+  }
+});
+
+// G. Live Public Repository Deep Research on Vedic Memory & Life Skills (Interactions API + Google Search Grounding)
+app.post("/api/vedic-memory-research", async (req, res) => {
+  try {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(503).json({
+        error: "Live repository search requires a configured Gemini API key on the server."
+      });
+    }
+
+    const { query, focusArea = "All Vedic Memory & Civic Systems" } = req.body || {};
+    if (!query || typeof query !== "string" || !query.trim()) {
+      return res.status(400).json({ error: "Please enter a research query." });
+    }
+
+    const interaction = await ai.interactions.create({
+      model: "gemini-4-hydrogen",
+      system_instruction:
+        "You are an Indian Knowledge Systems (IKS) researcher specializing in Vedic civilizational memory architectures, oral transmission standards (Ashta Vikriti), Katapayadi/Bhutasamkhya encodings, the 64 Kalas, Chaturdasha Vidyasthana, Sabha/Samiti/Vidatha civic assemblies, Shreni guilds, and Samavartana civic ethics. Always ground findings strictly in verified public scholarly sources (IGNCA Vedic Heritage Portal, BORI Pune, Ministry of Education IKS Division, peer-reviewed neuroscience/Indology studies).",
+      input: `Conduct deep public-repository research on "${query.trim()}" within the context of "${focusArea}". Explain the exact traditional standard, cognitive or social workflow, textual provenance (Vedas, Brahmanas, Upanishads, Sutras, Shukraniti, Arthashastra), and contemporary institutional repositories or scientific validation.`,
+      tools: [{ type: "google_search" }],
+      store: false,
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: {
+          type: "object",
+          properties: {
+            title: { type: "string" },
+            sanskritTerm: { type: "string" },
+            executiveSummary: { type: "string" },
+            memoryAndCognitiveMechanism: { type: "string" },
+            societalWorkflow: {
+              type: "array",
+              items: { type: "string" }
+            },
+            textualProvenance: {
+              type: "array",
+              items: { type: "string" }
+            },
+            modernScientificAndInstitutionalParallels: { type: "string" }
+          },
+          required: [
+            "title",
+            "sanskritTerm",
+            "executiveSummary",
+            "memoryAndCognitiveMechanism",
+            "societalWorkflow",
+            "textualProvenance",
+            "modernScientificAndInstitutionalParallels"
+          ]
+        }
+      }
+    });
+
+    const jsonText = interaction.output_text?.trim() || "{}";
+    const report = cleanAndParseJSON(jsonText);
+
+    const sources: Array<{ url: string; title: string }> = [];
+    const seenUrls = new Set<string>();
+    for (const step of interaction.steps ?? []) {
+      if (step.type === "model_output") {
+        for (const block of step.content ?? []) {
+          if (block.type === "text") {
+            for (const ann of block.annotations ?? []) {
+              if (ann.type === "url_citation" && ann.url && !seenUrls.has(ann.url)) {
+                seenUrls.add(ann.url);
+                sources.push({
+                  url: ann.url,
+                  title: ann.title || ann.url
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    return res.json({
+      report,
+      sources,
+      retrievedAt: new Date().toISOString()
+    });
+  } catch (error: any) {
+    console.error("Vedic memory research error:", error);
+    return res.status(500).json({
+      error: error?.message || "Failed to retrieve live IKS research."
+    });
+  }
+});
+
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

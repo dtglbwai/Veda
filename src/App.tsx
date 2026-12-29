@@ -54,9 +54,17 @@ import SanskritLLMStudio from "./components/SanskritLLMStudio";
 import KundaliniYogaStudio from "./components/KundaliniYogaStudio";
 import MankaDailyStudio from "./components/MankaDailyStudio";
 import ShodashaSanskarStudio from "./components/ShodashaSanskarStudio";
+import ScriptureSkydiveVoiceStudio from "./components/ScriptureSkydiveVoiceStudio";
+import VedicMemorySocietyStudio from "./components/VedicMemorySocietyStudio";
 import LanguageSelectorModal from "./components/LanguageSelectorModal";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 import { FirebaseProvider } from "./context/FirebaseContext";
+
+// Embedded project ownership record (kept in code only, not rendered in the UI)
+export const PROJECT_OWNERSHIP = Object.freeze({
+  ownershipCode: "SGSR14061977820DLVR",
+  contactEmail: "dtglbw@gmail.com",
+});
 
 function MainAppContent() {
   // Primary core is scriptures by default
@@ -699,6 +707,30 @@ function MainAppContent() {
             </motion.div>
           )}
 
+          {activeTab === "vedic_memory_society" && (
+            <motion.div
+              key="vedic_memory_society"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <VedicMemorySocietyStudio onNavigateToTab={setActiveTab} />
+            </motion.div>
+          )}
+
+          {activeTab === "scripture_skydive" && (
+            <motion.div
+              key="scripture_skydive"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ScriptureSkydiveVoiceStudio onNavigateToTab={setActiveTab} />
+            </motion.div>
+          )}
+
           {activeTab === "panchang" && (
             <motion.div
               key="panchang"
@@ -736,20 +768,9 @@ function MainAppContent() {
             <Globe className="w-3 h-3 text-amber-400" />
             <span>{currentLanguageMeta.flag} {currentLanguageMeta.name} ({currentScript})</span>
           </button>
-
-          <span className="text-stone-700 hidden sm:inline">·</span>
-          <span className="text-[11px] font-mono text-stone-400 hidden sm:inline">
-            Granth · Ownership ID: <span className="text-amber-300 font-semibold">SGSR14061977820DLVR</span> ·{" "}
-            <a href="mailto:dtglbw@gmail.com" className="text-stone-300 hover:text-amber-300 underline decoration-stone-700 underline-offset-2">
-              dtglbw@gmail.com
-            </a>
-          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-serif italic text-amber-300/80">
-          <span className="sm:hidden font-mono not-italic text-stone-400">
-            SGSR14061977820DLVR · <a href="mailto:dtglbw@gmail.com" className="underline">dtglbw@gmail.com</a>
-          </span>
           <span>{transliterate("ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्माऽमृतं गमय ॥")}</span>
         </div>
       </footer>

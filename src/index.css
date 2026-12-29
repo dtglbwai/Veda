@@ -62,3 +62,32 @@
   }
 }
 
+@keyframes scripture-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.scripture-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: scripture-marquee-scroll var(--marquee-duration, 58s) linear infinite;
+}
+
+.scripture-marquee-container:hover .scripture-marquee-track,
+.scripture-marquee-container:focus-within .scripture-marquee-track,
+.scripture-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scripture-marquee-track {
+    animation: none;
+  }
+}
+
+

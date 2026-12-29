@@ -11,8 +11,7 @@ import {
   Palette, 
   Cpu, 
   Orbit, 
-  Calendar, 
-  Radio,
+  Calendar,
   ChevronDown,
   Layers,
   FlaskConical,
@@ -37,6 +36,7 @@ import {
   Brain
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import ScriptureNewsMarquee from "./ScriptureNewsMarquee";
 
 export type NavTab = 
   | "scriptures"
@@ -81,7 +81,9 @@ export type NavTab =
   | "sanskrit_llm_studio"
   | "kundalini_yoga"
   | "manka_daily"
-  | "shodasha_sanskars";
+  | "shodasha_sanskars"
+  | "scripture_skydive"
+  | "vedic_memory_society";
 
 interface NavbarProps {
   activeTab: NavTab;
@@ -89,7 +91,7 @@ interface NavbarProps {
   systemStatus: "idle" | "researching" | "scanning" | "ready";
 }
 
-export default function Navbar({ activeTab, setActiveTab, systemStatus }: NavbarProps) {
+export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   const [isTopSubjectsOpen, setIsTopSubjectsOpen] = useState(false);
   const [isResearchMenuOpen, setIsResearchMenuOpen] = useState(false);
   const [topSubjectsSearch, setTopSubjectsSearch] = useState("");
@@ -137,6 +139,7 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
         { id: "veda_pathana", label: "Veda Pathana Studio (11 Recitation Methods)", desc: "Samhita, Pada, Krama, Jata, Ghana & Ashta Vikritis • Pandit Dixit Ji Milestone", icon: Volume2, badge: "VEDA PATHANA" },
         { id: "kundalini_yoga", label: "Kundalini Yoga & Subtle Anatomy", desc: "Chakras, Nadis, Toroidal Field, Asanas, Pranayama, Mudras & Awakening Integration", icon: Sparkles, badge: "KUNDALINI" },
         { id: "manka_daily", label: "Manka Daily (एक दिन, एक मनका)", desc: "108-Bead Japamala, Mool Gita & Upanishads, Ramayan Manka 108 & Parv/Ekadashi Niyam", icon: Sparkles, badge: "MANKA DAILY" },
+        { id: "vedic_memory_society", label: "Vedic Memory Society & 64 Kalas OS", desc: "Shruti-Smriti Civilizational Consciousness, Ashta Vikriti Parity, Katapayadi, 64 Kalas & Sabha-Shreni Workflow", icon: Brain, badge: "SOCIETY MEMORY OS" },
       ]
     },
     {
@@ -200,6 +203,8 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
   })).filter(group => group.items.length > 0);
 
   const researchTabs: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }>; desc: string; badge?: string }[] = [
+    { id: "vedic_memory_society", label: "Vedic Life Skills & Civilizational Memory Society OS", icon: Brain, desc: "Ashta Vikriti Parity, Katapayadi, Bhutasamkhya, Ashtavadhana Trainer, 18 Vidyas, 64 Kalas & Public Repos", badge: "MEMORY SOCIETY OS" },
+    { id: "scripture_skydive", label: "Skydive Scripture Voice Explorer (आकाश-पतनम्)", icon: Compass, desc: "Immersive Freefall Descent through Vedic Strata with Oral Voice Instructions & Audio Explanations", badge: "SKYDIVE VOICE" },
     { id: "shodasha_sanskars", label: "16 Vedic Sanskars of Sanatan Dharma (षोडश संस्काराः)", icon: Flame, desc: "All 16 Sanskars, Original Mantras, Hindi/English Bhavartha, Muhurta Rules, Grihya Concordance & Ledger", badge: "16 SANSKARS" },
     { id: "manka_daily", label: "Manka Daily (एक दिन, एक मनका · @manka_daily)", icon: Video, desc: "108-Bead Digital Japamala, Mool Upanishad & Gita Shlokas, Dev Uthani Ekadashi & Tulsi Vivah Niyam", badge: "MANKA DAILY" },
     { id: "kundalini_yoga", label: "Kundalini Yoga & Subtle Anatomy Compendium", icon: Sparkles, desc: "Shat-Chakra Mechanics, Ida-Pingala-Sushumna Nadis, Esoteric Correspondences, Kriyas & Integration", badge: "KUNDALINI YOGA" },
@@ -248,30 +253,8 @@ export default function Navbar({ activeTab, setActiveTab, systemStatus }: Navbar
 
   return (
     <header className="w-full bg-[#181410] text-[#f1e9d2] border-b border-[#3a2d21] sticky top-0 z-50 shadow-2xl backdrop-blur-md">
-      {/* Top Telemetry Ticker */}
-      <div className="px-4 md:px-8 py-1.5 bg-[#120f0c] border-b border-[#2d2218] flex flex-wrap items-center justify-between text-[11px] font-mono text-stone-400 gap-2">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 font-bold tracking-wider text-amber-500">
-            <Radio className="w-3.5 h-3.5 animate-pulse text-red-500" />
-            <span>GRANTH SACRED SCRIPTURES & ARCHAEO-SCIENCE</span>
-          </div>
-          <span className="text-stone-600 hidden sm:inline">|</span>
-          <span className="hidden sm:inline text-stone-400">Core Indic Manuscripts with Scientific Laboratories Behind</span>
-        </div>
-
-        <div className="flex items-center gap-4 text-[10px]">
-          <div className="hidden md:flex items-center gap-1.5">
-            <span className="text-stone-500">MERIDIAN:</span>
-            <span className="text-amber-400 font-semibold">Ujjain 0° (Avanti 75.78° E)</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span className="text-emerald-400 font-bold uppercase">
-              {systemStatus === "researching" ? "AGENTS ACTIVE" : systemStatus === "scanning" ? "SENSOR SCANNING" : "SYSTEM ONLINE"}
-            </span>
-          </div>
-        </div>
-      </div>
+      {/* Top Marquee: Top News on Scriptures of Sanatan Dharma */}
+      <ScriptureNewsMarquee onNavigateToTab={setActiveTab} />
 
       {/* Main Navigation Bar */}
       <div className="px-4 md:px-8 py-3 flex flex-col lg:flex-row items-center justify-between gap-4">
